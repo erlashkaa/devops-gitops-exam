@@ -4,7 +4,7 @@ metadata:
   name: exam-web
   namespace: devops16
 spec:
-  replicas: 1
+  replicas: 2
   progressDeadlineSeconds: 120
   selector:
     matchLabels:
@@ -13,6 +13,8 @@ spec:
     metadata:
       labels:
         app: exam-web
+      annotations:
+        exam.devops/version: "1.2.0-gabdushov"
     spec:
       containers:
         - name: web
@@ -26,7 +28,7 @@ spec:
               exec nginx -g 'daemon off;'
           env:
             - name: APP_VERSION
-              value: "1.0.0"
+              value: "1.2.0-gabdushov"
             - name: STUDENT
               value: "Gabdushov Erlan"
           ports:
